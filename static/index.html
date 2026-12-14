@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Web Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- شاشة الدخول / إنشاء حساب -->
+  <div id="auth" class="screen">
+    <div class="card">
+      <h1>Test Web Chat 💬</h1>
+      <div class="tabs">
+        <button id="tabLogin" class="active">دخول</button>
+        <button id="tabRegister">حساب جديد</button>
+      </div>
+      <input id="authUser" placeholder="اسم المستخدم" autocomplete="off" maxlength="20">
+      <input id="authPass" type="password" placeholder="كلمة المرور" autocomplete="off">
+      <button id="authBtn">دخول</button>
+      <p id="authError" class="error"></p>
+      <div id="registered" class="ok-box hidden">
+        تم إنشاء حسابك ✅<br>
+        ايديك: <b id="newId"></b><br>
+        <small>قدر تغيّر الايدي والصورة من البروفايل</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة المحادثة -->
+  <div id="app" class="screen hidden">
+    <header>
+      <div class="me-info">
+        <img id="myAvatar" class="avatar header-avatar hidden" alt="">
+        <span id="meName"></span>
+        <button id="myIdChip" class="chip" title="بروفايلي"></button>
+        <button id="copyMyId" class="icon-btn" title="نسخ الايدي">⧉</button>
+      </div>
+      <div class="head-actions">
+        <button id="newChatBtn">+ محادثة</button>
+        <button id="logoutBtn">خروج</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- يمين: قائمة الشاتات -->
+      <aside id="chatListPanel" class="panel-glass">
+        <div class="panel-title">المحادثات</div>
+        <input id="findInput" placeholder="ابحث بالاسم أو الايدي...">
+        <ul id="chatList"></ul>
+      </aside>
+
+      <!-- يسار: الرسائل -->
+      <section id="conversationPanel" class="panel-glass">
+        <div class="conv-head">
+          <button id="backBtn" class="back">←</button>
+          <img id="convAvatar" class="avatar conv-avatar hidden" alt="">
+          <div>
+            <div id="convName">اختر محادثة</div>
+            <div id="convId" class="muted"></div>
+          </div>
+          <button id="convProfileBtn" class="icon-btn">👤</button>
+        </div>
+        <div id="messages"></div>
+        <form id="sendForm">
+          <button type="button" id="imageBtn" class="icon-btn" title="إرسال صورة">🖼️</button>
+          <input type="file" id="imageInput" accept="image/*" class="hidden">
+          <button type="button" id="mentionBtn" class="icon-btn" title="منشن">@</button>
+          <input id="text" placeholder="اكتب رسالة... استخدم @الايدي للمنشن" autocomplete="off">
+          <button type="submit" title="إرسال" aria-label="إرسال">➤</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div id="toastArea"></div>
+
+  <!-- نافذة البروفايل -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="close">×</button>
+      <h2>البروفايل</h2>
+      <img id="pAvatar" class="avatar big hidden" alt="">
+      <div id="avatarControls" class="hidden">
+        <label class="upload-label">📷 تغيير الصورة
+          <input type="file" id="avatarInput" accept="image/*">
+        </label>
+        <button id="removeAvatar" class="link-btn hidden">حذف الصورة</button>
+      </div>
+      <p>الاسم: <b id="pName"></b></p>
+      <p>الايدي:</p>
+      <b id="pId" class="id-text"></b>
+      <div id="idControls" class="hidden">
+        <input id="newIdInput" placeholder="ايدي جديد (3-20 حرف/رقم/-)" maxlength="20">
+        <button id="saveIdBtn">تغيير الايدي</button>
+      </div>
+      <div class="modal-actions">
+        <button id="copyIdBtn">نسخ الايدي</button>
+        <button id="openFromProfile" class="hidden">فتح المحادثة</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
