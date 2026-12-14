@@ -1,0 +1,1 @@
+cargo:rustc-env=MIME_TYPES_GENERATED_PATH=C:\Users\PREDATOR\OneDrive\Documents\Default Project\private-chat\target\debug\build\mime_guess-d7ee4be8c5a9195f\out\mime_types_generated.rs

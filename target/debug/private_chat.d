@@ -1,0 +1,1 @@
+C:\Users\PREDATOR\OneDrive\Documents\Default\ Project\private-chat\target\debug\private_chat.exe: C:\Users\PREDATOR\OneDrive\Documents\Default\ Project\private-chat\src\main.rs C:\Users\PREDATOR\OneDrive\Documents\Default\ Project\private-chat\static\index.html
